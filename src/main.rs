@@ -222,11 +222,11 @@ fn parse_shell_words(input: &'_ OsStr) -> Result<ShellWords<'_>, &'static str> {
 
 fn usage() {
     println!(
-        r#"Usage: cargo exec [<VAR=VALUE>...] [options]... <command> [<args>...]
+        r#"Usage: cargo exec [<VAR=VALUE>...] [options] <command> [<args>...]
 
         Execute arbitrary commands as cargo subcommands.
 
-        Options:
+        Options (combine into one argument, e.g. -rs=sh or -- to skip):
         -s[=shell]      Execute the command string by passing to a shell (default: $SHELL).
                         A custom shell can be specified using -s=shell (e.g., -s=bash).
 
@@ -289,7 +289,7 @@ fn main() {
     let last = last.unwrap_or_else(|| err1("Must specify command to execute"));
 
     let script = if let Some(arg0) = last.to_str().and_then(|s| s.strip_prefix('-')) {
-        if arg0 == "--" {
+        if arg0 == "-" {
             args.next()
                 .unwrap_or_else(|| err1("Must specify command to execute"))
         } else {

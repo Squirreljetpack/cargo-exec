@@ -1,7 +1,15 @@
-## [0.3.2] - 2026-11-14
+## [0.3.3] - 2026-12-06
+
+### 🐛 Bug Fixes
+
+- Fix `--` separator matching `"---"` instead of `"--"`
+- Clarify in `-h` help that options must be combined into one argument (e.g. `-rs=sh`)
+
+## [0.3.2] - 2026-12-06
 
 ### 🚀 Features
 
+- Clarify single option parsing
 - Document working directory semantics, drop SHELL= interception
 - Link README in help
 
